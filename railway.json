@@ -1,0 +1,22 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "builder": "RAILPACK",
+    "buildCommand": "npm install && npm run build --workspace @pillai/shared && npm run build --workspace @pillai/api",
+    "watchPatterns": [
+      "apps/api/**",
+      "packages/shared/**",
+      "package.json",
+      "package-lock.json",
+      "railway.json"
+    ]
+  },
+  "deploy": {
+    "preDeployCommand": "npm run db:deploy && npm run db:seed",
+    "startCommand": "npm run start --workspace @pillai/api",
+    "healthcheckPath": "/health",
+    "healthcheckTimeout": 120,
+    "restartPolicyType": "ON_FAILURE",
+    "restartPolicyMaxRetries": 10
+  }
+}

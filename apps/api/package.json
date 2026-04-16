@@ -1,0 +1,37 @@
+{
+  "name": "@pillai/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "npm run prisma:generate && tsup src/index.ts --format esm --sourcemap --clean --out-dir dist",
+    "start": "node dist/index.js",
+    "lint": "eslint src prisma --ext .ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --coverage",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:deploy": "prisma migrate deploy",
+    "prisma:seed": "tsx prisma/seed.ts"
+  },
+  "dependencies": {
+    "@pillai/shared": "file:../../packages/shared",
+    "@prisma/client": "^6.1.0",
+    "bcryptjs": "^2.4.3",
+    "cloudinary": "^2.5.1",
+    "connect-pg-simple": "^10.0.0",
+    "cors": "^2.8.5",
+    "csrf-sync": "^4.0.3",
+    "dotenv": "^16.4.7",
+    "express": "^5.0.1",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "lodash": "^4.17.21",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.1",
+    "pino": "^9.5.0",
+    "pino-http": "^10.3.0"
+  }
+}

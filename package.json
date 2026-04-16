@@ -1,0 +1,59 @@
+{
+  "name": "pillai-university",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.11.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev --workspace @pillai/api\" \"npm run dev --workspace @pillai/web\"",
+    "build": "npm run build --workspace @pillai/shared && npm run build --workspace @pillai/api && npm run build --workspace @pillai/web",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "npm run typecheck --workspace @pillai/shared && npm run typecheck --workspace @pillai/api && npm run typecheck --workspace @pillai/web",
+    "test": "npm run test --workspace @pillai/shared && npm run test --workspace @pillai/api && npm run test --workspace @pillai/web",
+    "db:generate": "prisma generate --schema apps/api/prisma/schema.prisma",
+    "db:migrate": "prisma migrate dev --schema apps/api/prisma/schema.prisma",
+    "db:seed": "npm run prisma:seed --workspace @pillai/api",
+    "db:deploy": "prisma migrate deploy --schema apps/api/prisma/schema.prisma"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@hookform/resolvers": "^3.9.1",
+    "@testing-library/jest-dom": "^6.6.3",
+    "@testing-library/react": "^16.1.0",
+    "@testing-library/user-event": "^14.5.2",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/express-session": "^1.18.1",
+    "@types/multer": "^1.4.12",
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.2.3",
+    "@types/react-dom": "^19.2.2",
+    "@types/supertest": "^6.0.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "@vitest/coverage-v8": "^2.1.8",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.1.2",
+    "eslint": "^9.17.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "globals": "^15.13.0",
+    "jsdom": "^25.0.1",
+    "postcss": "^8.4.49",
+    "prisma": "^6.1.0",
+    "supertest": "^7.0.0",
+    "tailwindcss": "^3.4.16",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.2",
+    "vite": "^6.0.5",
+    "vitest": "^2.1.8"
+  }
+}

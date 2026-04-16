@@ -1,0 +1,47 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Admin {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Student {
+  id              String   @id @default(uuid())
+  admissionNumber String   @unique
+  name            String
+  course          String
+  year            Int
+  dateOfBirth     DateTime @db.Date
+  email           String   @unique
+  mobileNumber    String
+  gender          String
+  address         String
+  photoUrl        String?
+  photoPublicId   String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  deletedAt       DateTime?
+
+  @@index([deletedAt])
+  @@index([course])
+  @@index([year])
+  @@index([gender])
+  @@index([createdAt])
+}
+
+model AdmissionCounter {
+  year         Int      @id
+  currentValue Int      @default(0)
+  updatedAt    DateTime @updatedAt
+}
